@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kanet Sahid · IA, agentes y producto</title>
+<meta name="description" content="Kanet Sahid Ochoa Guzmán: desarrollador de IA y fundador. Agentes de IA, automatización, OpenFix y proyectos en marcha.">
+<meta property="og:title" content="Kanet Sahid · IA, agentes y producto">
+<meta property="og:description" content="Construyo agentes de IA, productos y negocios desde Guadalajara.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<canvas id="pop"></canvas>
+
+<nav class="top">
+  <a class="logo" href="#hero">KANET·S</a>
+  <div class="links"><a href="#historia">Historia</a><a href="#camino">Camino</a><a href="#vendo">Lo que hago</a><a href="#ideas">Ideas</a><a href="#contacto">Contacto</a></div>
+</nav>
+
+<main>
+  <section id="hero">
+    <div class="kicker">Guadalajara · México · 2026</div>
+    <h1>Kanet<br><span class="grad">Sahid</span></h1>
+    <p class="lead">Construyo <span class="rot" id="rot">agentes de IA</span><br>Desarrollador de IA y fundador. Aprendí solo, entregué para IBM y hoy armo mi propia empresa de agentes.</p>
+    <div class="cta">
+      <a class="btn main" href="#vendo">Ver lo que hago</a>
+      <a class="btn" href="https://www.linkedin.com/in/kanet-sahid-ochoa-guzman" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="scrollhint">DESLIZA ↓</div>
+  </section>
+
+  <section id="numeros">
+    <div class="kicker reveal">En números</div>
+    <h2 class="reveal">Lo que ya está <span class="grad">hecho</span>.</h2>
+    <div class="stats">
+      <div class="stat reveal"><b data-n="5" data-suf="/5">0</b><span>Evaluación final en IBM, unánime</span></div>
+      <div class="stat reveal"><b data-n="25" data-pre="US$" data-suf="k">0</b><span>En créditos de Google for Startups para Chaptter</span></div>
+      <div class="stat reveal"><b data-n="2" data-suf=".º">0</b><span>Lugar nacional, AstroHackathon (48 h)</span></div>
+      <div class="stat reveal"><b data-n="75">0</b><span>Personas en un solo grupo de mi clase de IA</span></div>
+      <div class="stat reveal"><b data-n="1200" data-suf="+">0</b><span>Sujetos en la base de mi investigación en la UdeG</span></div>
+      <div class="stat reveal"><b data-n="96.64" data-dec="2">0</b><span>Promedio en el TSU (CUCEA, UdeG)</span></div>
+    </div>
+  </section>
+
+  <section id="historia">
+    <div class="kicker reveal">Historia</div>
+    <h2 class="reveal">De la prepa a <span class="grad">fundar</span>.</h2>
+    <div class="story">
+      <p>Entré a <em>P-TECH</em>, la prepa de IBM con la UdeG. Ahí entendí que programar no era una materia: era una forma de construir cosas que antes no existían.</p>
+      <p>Aprendí por mi cuenta y en 2025 <em>IBM</em> me dejó programar un agente de IA que hace pruebas al almacenamiento DS8K desde Slack, sin bajar al laboratorio. Lo presenté en inglés a directivos.</p>
+      <p>Ese mismo año cofundé <em>Chaptter</em> como CTO: diseñé una plataforma multiagente de chatbots para PyMEs, conseguí el único cliente que pagó y llevamos el proyecto a Google for Startups y a Talent Land.</p>
+      <p>Después entregué plataformas en producción para clientes, di clases de IA a cientos de personas y fundé <em>OpenFix</em>.</p>
+      <p>Hoy construyo una <em>empresa de agentes</em>: un equipo de IA que produce videos, mide resultados y trabaja mientras yo estudio. La meta: el Tec o el MIT en 2027.</p>
+    </div>
+  </section>
+
+  <section id="camino">
+    <div class="kicker reveal">CV interactivo · toca cada punto</div>
+    <h2 class="reveal">El <span class="grad">camino</span>.</h2>
+    <div class="tl" id="tl"></div>
+  </section>
+
+  <section id="vendo">
+    <div class="kicker reveal">Lo que hago y vendo</div>
+    <h2 class="reveal">Trabajo <span class="grad">real</span>, hoy.</h2>
+    <div class="cards">
+      <div class="card reveal" style="--hue:#00e5c3"><div class="glow"></div><div class="ico">🛠️</div><h3>OpenFix</h3>
+        <p>Reparación de computadoras en Guadalajara con precio desglosado (diagnóstico, mano de obra y refacción) y cada reparación grabada en video como garantía.</p><div class="st">● ACTIVO · primeros clientes por Google Maps</div></div>
+      <div class="card reveal" style="--hue:#7c5cff"><div class="glow"></div><div class="ico">🤖</div><h3>Agentes de IA para negocios</h3>
+        <p>Chatbots de WhatsApp, sistemas RAG y automatizaciones que se conectan a lo que tu negocio ya usa. De la idea a producción.</p><div class="st">● ACTIVO · consultoría y desarrollo</div></div>
+      <div class="card reveal" style="--hue:#ff5c8a"><div class="glow"></div><div class="ico">🎬</div><h3>Videos animados</h3>
+        <p>Shorts 2D hechos por mi propio sistema de agentes: guion, voz, animación y revisión. Para marcas y negocios que necesitan contenido constante.</p><div class="st">● EN ARRANQUE</div></div>
+      <div class="card reveal" style="--hue:#ffc94d"><div class="glow"></div><div class="ico">🎓</div><h3>Clases y talleres de IA</h3>
+        <p>He dado IA y automatización a grupos de hasta 75 personas y diseñé la currícula de un taller en mi prepa. Práctico, en español, sin humo.</p><div class="st">● BAJO PEDIDO</div></div>
+    </div>
+  </section>
+
+  <section id="ideas">
+    <div class="kicker reveal">Lo que estoy comenzando</div>
+    <h2 class="reveal">Ideas en <span class="grad">marcha</span>.</h2>
+    <div class="cards">
+      <div class="card reveal" style="--hue:#7c5cff"><div class="glow"></div><div class="ico">🏢</div><h3>Empresa de agentes</h3>
+        <p>Departamentos hechos de IA (video, ventas, contabilidad, redes) con candados, presupuesto y revisión humana. Yo apruebo; ellos ejecutan.</p><div class="st">◐ CONSTRUYENDO</div></div>
+      <div class="card reveal" style="--hue:#00e5c3"><div class="glow"></div><div class="ico">🧍</div><h3>Canal de shorts con IA</h3>
+        <p>Shorts animados que produce el sistema de principio a fin. Los primeros pasaron las mil vistas cada uno.</p><div class="st">◐ PUBLICANDO</div></div>
+      <div class="card reveal" style="--hue:#ff5c8a"><div class="glow"></div><div class="ico">🛡️</div><h3>Bunker Zero</h3>
+        <p>Contenido y guía sobre refugios y preparación: qué cuesta de verdad, qué sirve y qué es puro miedo vendido.</p><div class="st">○ PREPARANDO</div></div>
+      <div class="card reveal" style="--hue:#ffc94d"><div class="glow"></div><div class="ico">💻</div><h3>IA local</h3>
+        <p>Instalar asistentes de IA en la computadora de personas y negocios, sin depender de la nube para todo.</p><div class="st">○ VALIDANDO</div></div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="kicker reveal">Con qué construyo</div>
+    <h2 class="reveal">Herramientas.</h2>
+    <div class="chips reveal">
+      <span class="chip">Agentes multiagente</span><span class="chip">RAG · pgvector</span><span class="chip">MCP</span><span class="chip">Gemini</span><span class="chip">OpenAI Agents SDK</span><span class="chip">Claude</span><span class="chip">IBM watsonx</span><span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Flask</span><span class="chip">PostgreSQL</span><span class="chip">Supabase</span><span class="chip">Redis</span><span class="chip">Stripe Connect</span><span class="chip">Three.js</span><span class="chip">Remotion</span><span class="chip">Blender</span><span class="chip">OpenCV</span><span class="chip">Linux</span>
+    </div>
+    <div class="term reveal" style="margin-top:46px">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <pre id="term"></pre>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="kicker reveal">Contacto</div>
+    <h2 class="reveal">¿Construimos <span class="grad">algo</span>?</h2>
+    <p class="lead reveal">Si tienes un negocio que quiere usar IA de verdad, una computadora que reparar o una idea que necesita un CTO, escríbeme.</p>
+    <div class="cta reveal">
+      <a class="btn main" href="https://www.linkedin.com/in/kanet-sahid-ochoa-guzman" target="_blank" rel="noopener">Escríbeme en LinkedIn ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>© 2026 Kanet Sahid Ochoa Guzmán · Zapopan, Jalisco</span>
+  <span><a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></span>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
