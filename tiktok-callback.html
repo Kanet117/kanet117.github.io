@@ -9,13 +9,16 @@
 <h1>Autorización de TikTok</h1>
 <p id="msg">Leyendo la respuesta de TikTok…</p>
 <pre id="code" style="white-space:pre-wrap;word-break:break-all"></pre>
-<p>Esta página no envía nada a ningún servidor: solo muestra el código para pegarlo en la herramienta local. Vence en unos minutos.</p>
+<p>Esta página solo entrega el código a la herramienta local de esta misma PC (127.0.0.1); no lo envía a ningún otro servidor. Vence en unos minutos.</p>
 <p><a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></p>
 </main>
 <script>
 const q=new URLSearchParams(location.search);
 const msg=document.getElementById('msg'),out=document.getElementById('code');
-if(q.get('code')){msg.textContent='Listo. Copia esta línea completa y pégala en la terminal:';out.textContent=location.href;}
+if(q.get('code')){msg.textContent='Conectando con Kanet Video Lab…';
+ fetch('http://127.0.0.1:8765/canjear',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:location.href})})
+  .then(r=>r.json().then(j=>{if(!r.ok)throw new Error(j.error);location.replace('videolab.html?cuenta='+encodeURIComponent(j.cuenta))}))
+  .catch(e=>{msg.textContent='No se pudo conectar solo ('+e.message+'). Copia esta línea completa y pégala en la terminal:';out.textContent=location.href;});}
 else if(q.get('error')){msg.textContent='TikTok respondió con un error: '+q.get('error')+' '+(q.get('error_description')||'');}
 else{msg.textContent='No llegó ningún código.';}
 </script>

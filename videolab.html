@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kanet Video Lab · TikTok dashboard</title>
+<style>
+:root{--bg:#0b0d14;--card:#141826;--line:#252b3d;--ink:#eef1f8;--dim:#8b93a7;--a:#fe2c55;--b:#25f4ee;--ok:#3ddc84}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:28px clamp(14px,4vw,48px)}
+h1{font-size:26px}h2{font-size:18px;margin-bottom:12px}
+a{color:var(--b)}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.dim{color:var(--dim);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+button,.btn{background:var(--a);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:600 14px system-ui;cursor:pointer;text-decoration:none}
+button.sec{background:#2a3047}button:disabled{opacity:.45;cursor:not-allowed}
+.acc{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
+.acc.on{border-color:var(--b)}
+.avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#222}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--dim);font-weight:500}td.n{text-align:right;font-variant-numeric:tabular-nums}
+label{display:block;margin:12px 0 6px;font-weight:600}
+input[type=text],textarea,select{width:100%;background:#0e1120;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+.chk{display:flex;gap:18px;flex-wrap:wrap}.chk label{font-weight:400;display:flex;gap:6px;align-items:center;margin:4px 0}
+.note{background:#1b2133;border-radius:10px;padding:10px 12px;font-size:13px;color:#cfd5e4;margin-top:10px}
+.msg{margin-top:12px;font-weight:600}.err{color:#ff6b6b}.good{color:var(--ok)}
+.hide{display:none}
+</style></head>
+<body>
+<div class="top">
+ <div><h1>Kanet Video Lab</h1><div class="dim">Personal dashboard to manage my own TikTok accounts · <a href="./">kanet117.github.io</a></div></div>
+ <div class="dim" id="bridge">Checking local bridge…</div>
+</div>
+
+<div class="card">
+ <h2>1 · Accounts</h2>
+ <div class="row" id="accounts"></div>
+ <p class="dim" style="margin-top:10px">“Connect with TikTok” opens TikTok Login Kit. The access token is stored only on my own computer, never on this website.</p>
+</div>
+
+<div id="dash" class="hide">
+ <div class="card">
+  <h2>2 · Profile <span class="dim">(user.info.basic)</span></h2>
+  <div class="row"><img class="avatar" id="pAvatar" alt=""><div><b id="pName"></b><div class="dim" id="pId"></div></div></div>
+ </div>
+
+ <div class="card">
+  <h2>3 · My videos <span class="dim">(video.list)</span></h2>
+  <table><thead><tr><th>Video</th><th>Published</th><th class="n">Views</th><th class="n">Likes</th><th class="n">Comments</th><th class="n">Shares</th></tr></thead><tbody id="vids"></tbody></table>
+ </div>
+
+ <div class="card">
+  <h2>4 · Post a video <span class="dim">(video.publish · video.upload)</span></h2>
+  <div class="row"><img class="avatar" id="cAvatar" alt="" style="width:36px;height:36px"><div>Posting to <b id="cName"></b> <span class="dim" id="cMax"></span></div></div>
+  <label for="file">Video file (MP4)</label><input type="file" id="file" accept="video/mp4,video/quicktime">
+  <video id="prev" class="hide" controls muted style="max-height:260px;margin-top:10px;border-radius:10px"></video>
+  <label for="title">Caption</label><textarea id="title" rows="3" maxlength="2200" placeholder="Write your caption and hashtags"></textarea>
+  <label for="privacy">Who can view this video</label>
+  <select id="privacy"><option value="" selected disabled>Select privacy</option></select>
+  <label>Allow users to</label>
+  <div class="chk">
+   <label><input type="checkbox" id="cmt"> Comment</label>
+   <label><input type="checkbox" id="duet"> Duet</label>
+   <label><input type="checkbox" id="stitch"> Stitch</label>
+  </div>
+  <label><input type="checkbox" id="disc"> Disclose video content <span class="dim">(promotes a brand, product or service)</span></label>
+  <div id="discBox" class="hide note">
+   <div class="chk">
+    <label><input type="checkbox" id="own"> Your brand — you are promoting yourself or your own business</label>
+    <label><input type="checkbox" id="branded"> Branded content — you are promoting another brand or a third party</label>
+   </div>
+   <div id="discMsg"></div>
+  </div>
+  <p class="note" id="consent">By posting, you agree to TikTok's <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>.</p>
+  <div class="row" style="margin-top:14px">
+   <button id="post" disabled>Post to TikTok</button>
+   <button id="draft" class="sec" disabled>Send to TikTok inbox as draft</button>
+  </div>
+  <div class="msg" id="out"></div>
+  <p class="dim" style="margin-top:8px">After posting, it may take a few minutes for the video to be processed and appear on your profile.</p>
+ </div>
+</div>
+
+<p class="dim"><a href="privacidad.html">Privacy Policy</a> · <a href="terminos.html">Terms of Service</a></p>
+
+<script>
+const B='http://127.0.0.1:8765';
+const $=id=>document.getElementById(id);
+let cur=null,creator=null,dur=0;
+async function api(p,opt){const r=await fetch(B+p,opt);const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);return j}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LBL={PUBLIC_TO_EVERYONE:'Everyone',MUTUAL_FOLLOW_FRIENDS:'Friends',FOLLOWER_OF_CREATOR:'Followers',SELF_ONLY:'Only me'};
+
+async function init(){
+ try{const acc=await api('/cuentas');$('bridge').innerHTML='<span class="good">● Local bridge connected</span>';
+  $('accounts').innerHTML=acc.map(a=>`<div class="acc" data-c="${a.cuenta}"><b>@${esc(a.usuario)}</b>
+   ${a.conectada?'<span class="dim">connected</span> <button class="sec" data-open="'+a.cuenta+'">Open</button>':''}
+   <button data-auth="${a.cuenta}">${a.conectada?'Reconnect':'Connect with TikTok'}</button></div>`).join('');
+  document.querySelectorAll('[data-auth]').forEach(b=>b.onclick=async()=>{location.href=(await api('/autorizar?cuenta='+b.dataset.auth)).url});
+  document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>open_(b.dataset.open));
+  const q=new URLSearchParams(location.search);if(q.get('cuenta'))open_(q.get('cuenta'));
+ }catch(e){$('bridge').innerHTML='<span class="err">Local bridge not running (start tiktok_servidor.py)</span>'}
+}
+
+async function open_(c){
+ cur=c;document.querySelectorAll('.acc').forEach(x=>x.classList.toggle('on',x.dataset.c===c));$('dash').classList.remove('hide');
+ const u=await api('/yo?cuenta='+c);$('pAvatar').src=u.avatar_url;$('pName').textContent=u.display_name;$('pId').textContent='open_id '+u.open_id;
+ const v=await api('/videos?cuenta='+c);
+ $('vids').innerHTML=v.map(x=>`<tr><td><a href="${esc(x.share_url)}" target="_blank" rel="noopener">${esc((x.title||'(no caption)').slice(0,60))}</a></td>
+  <td>${new Date(x.create_time*1000).toLocaleDateString()}</td><td class="n">${x.view_count??0}</td><td class="n">${x.like_count??0}</td>
+  <td class="n">${x.comment_count??0}</td><td class="n">${x.share_count??0}</td></tr>`).join('')||'<tr><td colspan="6" class="dim">No videos yet</td></tr>';
+ creator=await api('/creador?cuenta='+c);
+ $('cAvatar').src=creator.creator_avatar_url;$('cName').textContent=creator.creator_nickname+' (@'+creator.creator_username+')';
+ $('cMax').textContent='· max video length '+creator.max_video_post_duration_sec+' s';
+ $('privacy').innerHTML='<option value="" selected disabled>Select privacy</option>'+creator.privacy_level_options.map(p=>`<option value="${p}">${LBL[p]||p}</option>`).join('');
+ [['cmt','comment_disabled'],['duet','duet_disabled'],['stitch','stitch_disabled']].forEach(([id,k])=>{$(id).checked=false;$(id).disabled=!!creator[k];
+  $(id).parentElement.title=creator[k]?'Disabled in your TikTok settings':''});
+ check();
+}
+
+function check(){
+ const f=$('file').files[0],p=$('privacy').value,disc=$('disc').checked,own=$('own').checked,br=$('branded').checked;
+ const okDur=!f||!creator||dur<=creator.max_video_post_duration_sec;
+ let ok=!!(f&&creator&&p&&okDur),m='';
+ if(f&&creator&&!okDur)m='<span class="err">This video is longer than your account allows ('+creator.max_video_post_duration_sec+' s).</span>';
+ if(disc&&!own&&!br){ok=false;m='You need to indicate if your content promotes yourself, a third party, or both.'}
+ if(br&&p==='SELF_ONLY'){ok=false;m='<span class="err">Branded content visibility cannot be set to private.</span>'}
+ $('privacy').querySelector('option[value=SELF_ONLY]')?.toggleAttribute('disabled',br);
+ if(disc&&(own||br))m=br?'Your photo/video will be labeled as “Paid partnership”.':'Your photo/video will be labeled as “Promotional content”.';
+ $('discMsg').innerHTML=m;$('out').innerHTML=disc?'':m;
+ $('consent').innerHTML=br?'By posting, you agree to TikTok\'s <a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">Branded Content Policy</a> and <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>.'
+  :'By posting, you agree to TikTok\'s <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>.';
+ $('post').disabled=!ok;$('draft').disabled=!(f&&okDur&&creator);
+}
+['privacy','disc','own','branded','cmt','duet','stitch'].forEach(id=>$(id).onchange=()=>{$('discBox').classList.toggle('hide',!$('disc').checked);check()});
+$('file').onchange=()=>{const f=$('file').files[0];if(!f)return;const v=$('prev');v.src=URL.createObjectURL(f);v.classList.remove('hide');
+ v.onloadedmetadata=()=>{dur=v.duration;check()}};
+
+async function send(kind){
+ const f=$('file').files[0];$('post').disabled=$('draft').disabled=true;$('out').innerHTML='Uploading…';
+ const q=new URLSearchParams({cuenta:cur});
+ if(kind==='publicar'){q.set('titulo',$('title').value);q.set('privacidad',$('privacy').value);
+  for(const[id,k]of[['cmt','comentar'],['duet','duo'],['stitch','stitch']])q.set(k,$(id).checked?'1':'0');
+  q.set('marca_propia',$('disc').checked&&$('own').checked?'1':'0');q.set('contenido_marca',$('disc').checked&&$('branded').checked?'1':'0')}
+ try{const r=await api('/'+kind+'?'+q,{method:'POST',headers:{'Content-Type':'video/mp4'},body:f});
+  $('out').innerHTML='<span class="good">Sent to TikTok · publish_id '+esc(r.publish_id)+'</span> · <span id="st">checking status…</span>';poll(r.publish_id)}
+ catch(e){$('out').innerHTML='<span class="err">'+esc(e.message)+'</span>';check()}
+}
+async function poll(id,n=0){try{const s=await api('/estado?cuenta='+cur+'&id='+encodeURIComponent(id));$('st').textContent='status: '+s.status;
+ if(!/COMPLETE|FAILED|SEND_TO_USER_INBOX/.test(s.status)&&n<40)setTimeout(()=>poll(id,n+1),3000)}catch(e){$('st').textContent=e.message}}
+$('post').onclick=()=>send('publicar');$('draft').onclick=()=>send('borrador');
+init();
+</script>
+</body></html>
