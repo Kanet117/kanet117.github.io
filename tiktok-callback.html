@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Autorización de TikTok · Kanet Sahid</title>
+<link rel="stylesheet" href="style.css"></head>
+<body class="legal">
+<nav class="top"><a class="logo" href="./">KANET·S</a></nav>
+<main>
+<h1>Autorización de TikTok</h1>
+<p id="msg">Leyendo la respuesta de TikTok…</p>
+<pre id="code" style="white-space:pre-wrap;word-break:break-all"></pre>
+<p>Esta página no envía nada a ningún servidor: solo muestra el código para pegarlo en la herramienta local. Vence en unos minutos.</p>
+<p><a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos</a></p>
+</main>
+<script>
+const q=new URLSearchParams(location.search);
+const msg=document.getElementById('msg'),out=document.getElementById('code');
+if(q.get('code')){msg.textContent='Listo. Copia esta línea completa y pégala en la terminal:';out.textContent=location.href;}
+else if(q.get('error')){msg.textContent='TikTok respondió con un error: '+q.get('error')+' '+(q.get('error_description')||'');}
+else{msg.textContent='No llegó ningún código.';}
+</script>
+</body></html>
