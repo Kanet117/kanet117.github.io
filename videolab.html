@@ -145,7 +145,7 @@ async function send(kind){
   q.set('marca_propia',$('disc').checked&&$('own').checked?'1':'0');q.set('contenido_marca',$('disc').checked&&$('branded').checked?'1':'0')}
  try{const r=await api('/'+kind+'?'+q,{method:'POST',headers:{'Content-Type':'video/mp4'},body:f});
   $('out').innerHTML='<span class="good">Sent to TikTok · publish_id '+esc(r.publish_id)+'</span> · <span id="st">checking status…</span>';poll(r.publish_id)}
- catch(e){$('out').innerHTML='<span class="err">'+esc(e.message)+'</span>';check()}
+ catch(e){check();$('out').innerHTML='<span class="err">'+esc(e.message)+'</span>'}
 }
 async function poll(id,n=0){try{const s=await api('/estado?cuenta='+cur+'&id='+encodeURIComponent(id));$('st').textContent='status: '+s.status;
  if(!/COMPLETE|FAILED|SEND_TO_USER_INBOX/.test(s.status)&&n<40)setTimeout(()=>poll(id,n+1),3000)}catch(e){$('st').textContent=e.message}}
